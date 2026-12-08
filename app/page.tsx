@@ -62,7 +62,7 @@ export default function Home() {
           <div className="split split--center game-egg">
             <Reveal>
               <span className="label eyebrow">Off the clock</span>
-              <h2 className="display-lg title">Care to spar?</h2>
+              <h2 className="display-lg title">Step into the ring</h2>
               <p className="body prose">
                 When I&apos;m not designing, I captain the UIUC women&apos;s boxing team. Click to throw a
                 punch — first to a knockout wins.
