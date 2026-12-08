@@ -6,19 +6,21 @@ import Reveal from '@/components/Reveal';
 export default function Home() {
   return (
     <main>
-      <div className="container">
-        <section className="home-hero">
-          <span className="label eyebrow">Portfolio · 2026</span>
-          <h1 className="display-xl home-hero__title">Hi, I&apos;m Diana.</h1>
-          <p className="body-lg home-hero__lead">
-            UX Researcher &amp; Designer crafting calm, human-centered products.
-          </p>
-          <div className="actions">
-            <Link href="/projects" className="ds-btn ds-btn--primary">View Work →</Link>
-            <Link href="/contact" className="ds-btn ds-btn--secondary">Get In Touch</Link>
+      <section className="home-hero-wrap">
+        <div className="container">
+          <div className="home-hero">
+            <span className="label eyebrow">Portfolio · 2026</span>
+            <h1 className="display-xl home-hero__title">Hi, I&apos;m Diana.</h1>
+            <p className="body-lg home-hero__lead">
+              UX Researcher &amp; Designer crafting calm, human-centered products.
+            </p>
+            <div className="actions">
+              <Link href="/projects" className="ds-btn ds-btn--primary">View Work →</Link>
+              <Link href="/contact" className="ds-btn ds-btn--secondary">Get In Touch</Link>
+            </div>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
 
       <section className="block block--ruled">
         <div className="container">

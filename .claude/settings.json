@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node lp.mjs /private/tmp/claude-501/-Users-dianango-Desktop-design-handoff-portfolio-site-site/859d34a6-deff-4b94-b137-27e8f2aab1e0/scratchpad)",
+      "Bash(node -e ' *)",
+      "Bash(node hero6.mjs /private/tmp/claude-501/-Users-dianango-Desktop-design-handoff-portfolio-site-site/859d34a6-deff-4b94-b137-27e8f2aab1e0/scratchpad)",
+      "Bash(cp /private/tmp/claude-501/-Users-dianango-Desktop-design-handoff-portfolio-site-site/859d34a6-deff-4b94-b137-27e8f2aab1e0/images/13.png public/images/strava-information-architecture.png)",
+      "Bash(sips -g pixelWidth -g pixelHeight public/images/strava-information-architecture.png)",
+      "Bash(ls -la \"/private/tmp/claude-501/-Users-dianango-Desktop-design-handoff-portfolio-site-site/859d34a6-deff-4b94-b137-27e8f2aab1e0/\" 2>/dev/null; find ~/Desktop ~/Downloads ~/Documents \"/private/tmp/claude-501\" -iname \"Diana Ngo Resume*.pdf\" -mtime -30 2>/dev/null | head; ls -la /Users/dianango/Desktop/design_handoff_portfolio_site/site/public/resume/)",
+      "Read(//Users/dianango/Desktop/**)"
+    ]
+  }
+}

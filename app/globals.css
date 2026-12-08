@@ -48,6 +48,12 @@ b, strong { font-weight: 600; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-top: var(--space-4); }
 
 /* ---------- Home hero (editorial) ---------- */
+/* Warm amber ombré fading into the paper background behind the hero. */
+.home-hero-wrap {
+  background:
+    radial-gradient(120% 90% at 18% 0%, rgba(124,45,51,.10) 0%, rgba(124,45,51,0) 55%),
+    linear-gradient(168deg, #f7dca8 0%, #f8ead0 42%, var(--paper) 82%);
+}
 .home-hero { padding: var(--space-7) 0 var(--space-6); }
 .home-hero__title { margin: var(--space-3) 0 var(--space-4); max-width: 14ch; }
 .home-hero__lead { max-width: 42ch; color: var(--ink-muted); margin-bottom: var(--space-5); }

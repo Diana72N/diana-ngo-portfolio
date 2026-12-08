@@ -89,63 +89,6 @@ export const projectsData: Project[] = [
       'Directed weekly design critiques, translating sticky-note feedback into shipped Figma screens'
     ]
   },
-  {
-    id: 'accessibility',
-    company: 'Accessibility Games Research',
-    role: 'Student UX/UI Researcher',
-    period: 'Aug. 2025 – Dec. 2025',
-    location: 'Champaign, IL',
-    headline: 'Accessibility games teaching Autism, ADHD, Dyslexia & Hearing limitations',
-    tags: ['UX Research', 'Accessibility', 'Prototyping', 'Interaction Design', 'FigmaMake', 'AI'],
-    metrics: [
-      { value: '24', label: 'Dropdown components prototyped' },
-      { value: '70+', label: 'Icon graphics designed' },
-      { value: '6', label: 'Carousel infographics built' }
-    ],
-    bullets: [
-      'Developed accessibility games teaching about Autism, ADHD, Dyslexia, & Hearing limitations',
-      'Collaborated with stakeholders to develop an interactive educational resource page',
-      'Prototyped 24 dropdowns, 6 carousel infographics, & 70+ icon graphics'
-    ]
-  },
-  {
-    id: 'tied',
-    company: 'Tied',
-    role: 'UX Research & Design Intern',
-    period: 'Jun. 2025 – Aug. 2025',
-    location: 'San Francisco, CA',
-    headline: 'Designed relationship-compatibility feature for Gen Z demographic',
-    tags: ['UX Research', 'UI Design', 'Figma', 'User Testing', 'Prototyping'],
-    metrics: [
-      { value: '15+', label: 'User feedback sessions facilitated' },
-      { value: 'Gen Z', label: 'Target demographic' },
-      { value: 'SF', label: 'Startup environment' }
-    ],
-    bullets: [
-      'Designed a responsive relationship-compatibility feature for Gen Z user demographic',
-      'Created wireframes, mockups, affinity maps, high-fidelity prototypes, & user pathways',
-      'Facilitated 15+ user feedback sessions evaluating behavioral responses to the existing design'
-    ]
-  },
-  {
-    id: 'ultraai',
-    company: 'Ultra AI',
-    role: 'UI/UX Design Intern',
-    period: 'Jan. 2025 – Apr. 2025',
-    location: 'San Francisco, CA',
-    headline: '80% mobile download boost in 1 month via AI admissions bot design',
-    tags: ['UI Design', 'AI Tools', 'Mobile Design', 'Typography', 'Prototyping'],
-    metrics: [
-      { value: '80%', label: 'Mobile download boost in 1 month' },
-      { value: '2×', label: 'Webpage visits & account sign-ups' },
-      { value: 'SF', label: 'Fast-paced startup' }
-    ],
-    bullets: [
-      'Boosted mobile downloads by 80% in 1 month by designing an AI college admissions guidance bot',
-      'Designed typography, usability testing, information hierarchy, & prototypes in a fast-paced startup',
-      '2× webpage visits & account sign-ups through design collaboration with stakeholders'
-    ]
-  }
 ];
 
 export const skillsList: string[] = [

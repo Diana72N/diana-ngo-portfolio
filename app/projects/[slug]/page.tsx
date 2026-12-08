@@ -4,18 +4,12 @@ import PaylocityCaseStudy from '@/components/case-studies/PaylocityCaseStudy';
 import UshercCaseStudy from '@/components/case-studies/UshercCaseStudy';
 import CostcoCaseStudy from '@/components/case-studies/CostcoCaseStudy';
 import StravaCaseStudy from '@/components/case-studies/StravaCaseStudy';
-import AccessibilityCaseStudy from '@/components/case-studies/AccessibilityCaseStudy';
-import TiedCaseStudy from '@/components/case-studies/TiedCaseStudy';
-import UltraAICaseStudy from '@/components/case-studies/UltraAICaseStudy';
 
 const caseStudies: Record<string, React.ComponentType> = {
   paylocity: PaylocityCaseStudy,
   usherc: UshercCaseStudy,
   costco: CostcoCaseStudy,
-  strava: StravaCaseStudy,
-  accessibility: AccessibilityCaseStudy,
-  tied: TiedCaseStudy,
-  ultraai: UltraAICaseStudy
+  strava: StravaCaseStudy
 };
 
 export function generateStaticParams() {
