@@ -1,93 +1,83 @@
-import CaseStudyHero from '@/components/CaseStudyHero';
-import BackgroundSection from '@/components/BackgroundSection';
-import ImageStack from '@/components/ImageStack';
-import { TimelineList, TimelineStep } from '@/components/Timeline';
-import OutcomesSection from '@/components/OutcomesSection';
-import CaseStudyCTA from '@/components/CaseStudyCTA';
-import Reveal from '@/components/Reveal';
+import CaseStudyTemplate, { type CaseStudyContent } from '@/components/CaseStudyTemplate';
+
+const content: CaseStudyContent = {
+  title: 'Ultra',
+  label: 'Internship · Lead UI/UX designer',
+  outcome: "Led the design of Ultra's website and iOS app, an AI college admissions guide, improving the flow from landing page to sign-up.",
+  stats: [
+    { value: '80%', label: 'Mobile download boost in 1 month' },
+    { value: '2×', label: 'Visits & sign-ups' },
+    { value: '40K', label: 'Social views' }
+  ],
+  // Order of the hero phones: [0] starts in front, [1] on the right, the last one on the left.
+  heroImages: [
+    { src: '/images/ultra-final-login.png', alt: 'Ultra login screen with email and Google sign-in', width: 444, height: 962, label: 'Login' },
+    { src: '/images/ultra-final-onboarding.png', alt: 'Ultra onboarding asking for name, state, and city', width: 444, height: 962, label: 'Onboarding' },
+    { src: '/images/ultra-final-advisor.png', alt: 'Say hello to your Ultra Advisor screen with a Call Me button', width: 444, height: 962, label: 'Advisor call' }
+  ],
+
+  overview: {
+    problem: 'Low engagement with high schoolers: low click-through, an unclear value proposition, and a confusing path from landing page to sign-up.',
+    role: 'UI/UX Design & Marketing Intern. Information architecture, visual design, user flows, animations, and demo prototypes.',
+    team: 'Founders of a Y Combinator-backed startup',
+    timeline: 'Jan – Apr 2025 · 4 months',
+    tools: 'Figma, Webflow',
+    skills: 'UI Design, Mobile Design, Typography, Prototyping'
+  },
+
+  context: {
+    title: 'Win over high schoolers, fast',
+    body: 'Ultra, a Y Combinator-backed startup, needed a simple, welcoming interface that drove student engagement and sign-ups, and a successful iOS launch, all within 4 months.'
+  },
+
+  decisions: [
+    {
+      title: 'Design the questionnaire flow',
+      body: "I studied Ultra's interface and designed an optimal flow for the questionnaire that estimates college admission chances.",
+      placeholder: 'Questionnaire user flow'
+    },
+    {
+      title: 'Map the student journey',
+      body: 'I defined the high school audience and mapped how students move through Ultra, from discovery to sign-up.'
+    },
+    {
+      title: 'Prototype with the founders',
+      body: 'I built wireframes and hi-fi prototypes in Figma with constant founder feedback, then carried the flows to mobile with a simple, consistent structure.',
+      image: {
+        src: '/images/ultra-strategy.png',
+        alt: 'Ultra hi-fi admissions strategy screens',
+        width: 1178,
+        height: 916,
+        caption: 'Hi-fi admissions strategy screens.'
+      }
+    },
+    {
+      title: 'Launch on the App Store',
+      body: 'I prepared the visual graphics and finalized design flows for the iOS launch in March 2025.',
+      image: {
+        src: '/images/ultra-app-store.jpg',
+        alt: 'Ultra College & Career Mentor listing on the App Store',
+        width: 1290,
+        height: 2618,
+        caption: 'Ultra on the App Store.'
+      }
+    }
+  ],
+
+  finalDesign: {
+    title: 'From landing page to sign-up',
+    highlights: [
+      { title: 'Web redesign', body: 'Redesigned key webpages that doubled site visits and account sign-ups.' },
+      { title: 'iOS app', body: 'Mobile flows that keep the brand simple and consistent on every screen size.' },
+      { title: 'Social launch', body: 'About 40,000 views across LinkedIn, YouTube, Instagram, and TikTok.' }
+    ],
+    prototype: {
+      href: 'https://useultra.ai/',
+      label: 'Visit the live website'
+    }
+  }
+};
 
 export default function UltraAICaseStudy() {
-  return (
-    <div>
-      <CaseStudyHero
-        badge="INTERNSHIP"
-        meta="Jan 2025 – Apr 2025 · San Francisco, CA"
-        title="Ultra"
-        subtitle="Led design of website & mobile app to improve user flow & increase click-through rates."
-        metaFields={[
-          { label: 'Industry', value: 'Technology + AI' },
-          { label: 'Tools', value: 'Figma & Webflow' },
-          { label: 'Role', value: 'Lead UI/UX Designer & Media Marketer' }
-        ]}
-      />
-
-      <BackgroundSection
-        title="The Startup Challenge"
-        paragraph={
-          <>
-            As the UI/UX designer and marketing intern for Ultra, a<br />Y Combinator-backed startup, I was responsible for developing the site&apos;s information architecture, visual design, user flows, animations, and demo prototypes.
-            <br /><br />
-            My web and mobile designs were included in the final product launch. Through redesigning key webpages, I <b><u>doubled</u></b> both site visits and account sign-ups, while also managing all social media platforms, reaching an estimated 40,000 views across LinkedIn, YouTube, Instagram, and TikTok.
-          </>
-        }
-        problem="Ultra's existing interface had poor engagement with high school students, with low click-through rates, unclear value proposition, and a confusing user flow from landing page to sign-up."
-        goal="Design a simplistic, welcoming interface that drives student engagement, increases sign-ups, and launches successfully on iOS, all within 4 months at a fast-paced startup."
-      />
-
-      <div className="block block--ruled">
-        <div className="container">
-          <Reveal>
-            <span className="label eyebrow">Project Scope</span>
-            <h2 className="heading title">From research to launch</h2>
-            <p className="body lead cs-intro">The initial research focused on how to engage the high school audience and define a launch strategy within the educational market.</p>
-          </Reveal>
-
-          <div className="split">
-            <ImageStack
-              images={[
-                { src: 'https://static.wixstatic.com/media/8687da_cc5997782cf048e7abbd97a555cf633b~mv2.png', alt: 'Ultra onboarding flow research', external: true },
-                { src: 'https://static.wixstatic.com/media/8687da_08c2ac2fb9cc4c8c8c81ca440a5f6298~mv2.png', alt: 'Ultra website redesign screenshot', external: true },
-                { src: 'https://static.wixstatic.com/media/8687da_d78761c6d6aa4117a57091c11eb0f5af~mv2.jpg', alt: 'Ultra mobile app screenshot', external: true }
-              ]}
-            />
-
-            <TimelineList>
-              <TimelineStep number={1} title="Information Architecture">
-                Observed Ultra&apos;s current interface and designed an optimal user flow for a questionnaire that estimates college admission chances.
-              </TimelineStep>
-              <TimelineStep number={2} title="User Journey Mapping">
-                Defined the targeted high school audience and mapped how students navigate Ultra&apos;s services, from discovery to sign-up.
-              </TimelineStep>
-              <TimelineStep number={3} title="Wireframing & Prototyping">
-                Created digital wireframes and high-fidelity prototypes in Figma with consistent feedback from founders.
-              </TimelineStep>
-              <TimelineStep number={4} title="Mobile App Development">
-                Assessed which web features would best translate to iOS, prioritizing simplicity, speed, and brand consistency for the mobile experience.
-              </TimelineStep>
-              <TimelineStep number={5} title="Wireframing Mobile UI">
-                Designed mobile user flows to maintain brand consistency and a simple, intuitive structure across all screen sizes.
-              </TimelineStep>
-              <TimelineStep number={6} title="App Launch" last>
-                Prepared visual graphics and finalized design flows, launched on the Apple App Store in March 2025.
-              </TimelineStep>
-            </TimelineList>
-          </div>
-        </div>
-      </div>
-
-      <OutcomesSection
-        eyebrow="Outcomes"
-        title="Shipped. Scaled. Measured."
-        paragraph=""
-        cta={{ href: 'https://useultra.ai/', label: 'View Live Website ↗' }}
-        stats={[
-          { value: '2×', label: 'Webpage visits & account sign-ups through design collaboration with stakeholders' },
-          { value: '80%', label: 'Boost in mobile downloads within 1 month of app launch' },
-          { value: '4×', label: 'Views in one week; 40K total across LinkedIn, YouTube, Instagram & TikTok' }
-        ]}
-      />
-
-      <CaseStudyCTA />
-    </div>
-  );
+  return <CaseStudyTemplate content={content} />;
 }

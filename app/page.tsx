@@ -7,17 +7,16 @@ export default function Home() {
   return (
     <main>
       <div className="container">
-        <section className="ds-hero">
-          <div>
-            <span className="label ds-hero__eyebrow">Portfolio · 2026</span>
-            <h1 className="display-xl ds-hero__title">Hi, I&apos;m Diana.</h1>
-            <p className="body-lg ds-hero__bio">UX Researcher & Designer</p>
-            <div className="ds-hero__ctas">
-              <Link href="/projects" className="ds-btn ds-btn--primary">View Work →</Link>
-              <Link href="/contact" className="ds-btn ds-btn--secondary">Get In Touch</Link>
-            </div>
+        <section className="home-hero">
+          <span className="label eyebrow">Portfolio · 2026</span>
+          <h1 className="display-xl home-hero__title">Hi, I&apos;m Diana.</h1>
+          <p className="body-lg home-hero__lead">
+            UX Researcher &amp; Designer crafting calm, human-centered products.
+          </p>
+          <div className="actions">
+            <Link href="/projects" className="ds-btn ds-btn--primary">View Work →</Link>
+            <Link href="/contact" className="ds-btn ds-btn--secondary">Get In Touch</Link>
           </div>
-          <HeroFight />
         </section>
       </div>
 
@@ -51,6 +50,24 @@ export default function Home() {
                   <span className="ds-tag ds-tag--quiet">2026</span>
                 </div>
               </Link>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      <section className="block block--ruled">
+        <div className="container">
+          <div className="split split--center game-egg">
+            <Reveal>
+              <span className="label eyebrow">Off the clock</span>
+              <h2 className="display-lg title">Care to spar?</h2>
+              <p className="body prose">
+                When I&apos;m not designing, I captain the UIUC women&apos;s boxing team. Click to throw a
+                punch — first to a knockout wins.
+              </p>
+            </Reveal>
+            <Reveal>
+              <HeroFight />
             </Reveal>
           </div>
         </div>

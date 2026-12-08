@@ -40,7 +40,7 @@ export type CaseStudyContent = {
   outcome: string;
   /** 2–3 impact numbers, shown in a box under the subtitle. Keep labels short. */
   stats: { value: string; label: ReactNode }[];
-  /** Final design. Two or more (phone) screens are animated beside the title. */
+  /** Final design. Two or more screens are animated beside the title (phones, or wide desktop screens). */
   heroImages: CaseStudyImage[];
   overview: {
     problem: ReactNode;
@@ -55,6 +55,7 @@ export type CaseStudyContent = {
    * Each decision can have one image, several `images` (shown one at a time as a slideshow),
    * or `logos`: app icons with names (e.g. competitors), 3 per page, popping in one by one;
    * more than 3 become pages that rotate like the slideshow.
+   * No image yet? Set `placeholder` to a short description and a labelled box shows instead.
    */
   decisions: {
     title: string;
@@ -62,6 +63,7 @@ export type CaseStudyContent = {
     image?: CaseStudyImage;
     images?: CaseStudyImage[];
     logos?: { items: { src: string; name: string }[]; caption?: string };
+    placeholder?: string;
   }[];
   finalDesign: {
     title: string;
@@ -77,8 +79,9 @@ export type CaseStudyContent = {
 };
 
 function Figure({ image, priority = false }: { image: CaseStudyImage; priority?: boolean }) {
+  // Tall images (flow diagrams, store listings) are capped in width so they don't take over the section.
   return (
-    <figure className="cs-figure">
+    <figure className={`cs-figure${image.height > image.width ? ' cs-figure--portrait' : ''}`}>
       <div className="frame frame--natural">
         <Image
           src={image.src}
@@ -90,6 +93,17 @@ function Figure({ image, priority = false }: { image: CaseStudyImage; priority?:
         />
       </div>
       {image.caption && <figcaption className="body-sm muted">{image.caption}</figcaption>}
+    </figure>
+  );
+}
+
+function Placeholder({ text }: { text: string }) {
+  return (
+    <figure className="cs-figure">
+      <div className="frame cs-placeholder" role="img" aria-label={`Image coming soon: ${text}`}>
+        <span className="label">Image coming soon</span>
+        <span className="body-sm muted">{text}</span>
+      </div>
     </figure>
   );
 }
@@ -197,15 +211,17 @@ export default function CaseStudyTemplate({ content: c }: { content: CaseStudyCo
           <SectionHead eyebrow="Process" title="Key decisions" />
           <ol className="cs-decisions">
             {c.decisions.map((d, i) => (
-              <Reveal as="li" key={d.title} className={`cs-decision${d.image || d.images || d.logos ? '' : ' cs-decision--text'}`}>
+              <Reveal as="li" key={d.title} className={`cs-decision${d.image || d.images || d.logos || d.placeholder ? '' : ' cs-decision--text'}`}>
                 <div className="cs-decision__text">
                   <span className="label eyebrow">{String(i + 1).padStart(2, '0')}</span>
                   <h3 className="subheading title accent">{d.title}</h3>
                   <p className="body">{d.body}</p>
                 </div>
-                {(d.image || d.images || d.logos) && (
+                {(d.image || d.images || d.logos || d.placeholder) && (
                   <Reveal className="cs-decision__media">
-                    {d.logos
+                    {d.placeholder
+                      ? <Placeholder text={d.placeholder} />
+                      : d.logos
                       ? <LogoPages items={d.logos.items} caption={d.logos.caption} />
                       : d.images && d.images.length > 1
                         ? <ImageSlideshow images={d.images} label={d.title} />

@@ -1,91 +1,71 @@
-import CaseStudyHero from '@/components/CaseStudyHero';
-import BackgroundSection from '@/components/BackgroundSection';
-import ImageStack from '@/components/ImageStack';
-import { TimelineList, TimelineStep } from '@/components/Timeline';
-import OutcomesSection from '@/components/OutcomesSection';
-import CaseStudyCTA from '@/components/CaseStudyCTA';
-import Reveal from '@/components/Reveal';
+import CaseStudyTemplate, { type CaseStudyContent } from '@/components/CaseStudyTemplate';
+
+const content: CaseStudyContent = {
+  title: 'Accessibility Games',
+  label: 'Independent study · UX/UI designer',
+  outcome: 'Interactive resource pages teaching cognitive, visual, and hearing accessibility, designed to be felt, not just read.',
+  stats: [
+    { value: '6', label: 'Resource pages' },
+    { value: '24', label: 'Dropdowns' },
+    { value: '70+', label: 'Icon graphics' }
+  ],
+  // Order of the hero screens: [0] starts in front, [1] on the right, the last one on the left.
+  heroImages: [
+    { src: '/images/a11y-3.png', alt: 'Improving Accessibility for Deafness resource page with expandable guidelines', width: 1080, height: 824, label: 'Deafness resource page' },
+    { src: '/images/a11y-2.png', alt: 'Scoreboard results page comparing player and computer rounds', width: 1564, height: 1016, label: 'Scoreboard' }
+  ],
+
+  overview: {
+    problem: 'Dense accessibility research was hard to turn into content people could quickly understand.',
+    role: 'UIUC student UX researcher on the Figma design team, designing and prototyping the resource pages.',
+    team: 'Advised by Prof. Adler & Dr. Klentenik',
+    timeline: 'Aug – Dec 2025',
+    tools: 'Figma, FigmaMake, AI',
+    skills: 'UX Research, Accessibility, Prototyping, Interaction Design'
+  },
+
+  context: {
+    title: 'Designing empathy into education',
+    body: 'For my independent study, I joined the team building the Accessibility Games, an educational resource on cognitive, visual, and hearing challenges. My first examples were too technical or overloaded with information, so the goal became pages that make accessibility understandable through interaction, not just text.'
+  },
+
+  decisions: [
+    {
+      title: 'Scope six resource pages',
+      body: 'With Prof. Adler and Dr. Klentenik, I scoped 6 pages: Color Blindness, Blindness, Low Vision, Dyslexia, Deafness, and Motor Impairments.'
+    },
+    {
+      title: "Show, don't just tell",
+      body: 'I designed and prototyped 24 dropdowns, each paired with a unique example graphic illustrating a specific accessibility challenge.',
+      placeholder: 'Dropdowns with example graphics'
+    },
+    {
+      title: 'Make each topic scannable',
+      body: 'One carousel infographic per page, 6 in total, made each accessibility topic visually digestible.',
+      image: {
+        src: '/images/a11y-1.png',
+        alt: 'Color blindness carousel component variations',
+        width: 1184,
+        height: 966,
+        caption: 'Carousel component variations for color blindness.'
+      }
+    },
+    {
+      title: 'Test, then simplify',
+      body: 'Testing with our advisors and UIUC students, I iterated on feedback and practiced empathy to simplify the user flow.'
+    }
+  ],
+
+  finalDesign: {
+    title: 'Learning through play',
+    highlights: [
+      { title: 'Resource pages', body: 'Color Blindness, Blindness, Low Vision, Dyslexia, Deafness, and Motor Impairments.' },
+      { title: 'Results page', body: 'A win/loss scoreboard comparing player and computer rounds.' },
+      { title: 'Icon system', body: '70+ icons with an alternating placement and selection system used throughout the games.' }
+    ]
+  }
+};
 
 export default function AccessibilityCaseStudy() {
-  return (
-    <div>
-      <CaseStudyHero
-        badge="UX/UI DESIGNER"
-        meta="Aug 2025 – Dec 2025 · Champaign, IL"
-        title={<>Accessibility<br />Games</>}
-        subtitle="Interactive resource pages teaching cognitive, visual, and hearing accessibility, designed to be felt, not just read."
-        metaFields={[
-          { label: 'Advised By', value: 'Prof. Adler & Dr. Klentenik' },
-          { label: 'Tools', value: 'Figma, FigmaMake & AI' },
-          { label: 'Role', value: 'UIUC Student UX Researcher' }
-        ]}
-      />
-
-      <BackgroundSection
-        title="Designing Empathy Into Education"
-        paragraph={
-          <>
-            For my independent study under Professor Adler, I joined the Figma Design team building the Accessibility Games — an educational resource teaching users about cognitive, visual, and hearing challenges.
-            <br /><br />
-            I collaborated with both Professor Adler and Dr. Klentenik to develop <b><u>6 interactive resource pages</u></b> — Color Blindness, Blindness, Low Vision, Dyslexia, Deafness, and Motor Impairments — designing and prototyping 24 dropdowns with unique example graphics and 6 carousel infographics.
-          </>
-        }
-        problem="Turning dense accessibility research into interface content that was easy to understand. My first examples were either too technical or suffered from information overload."
-        goal="Design 6 resource pages that make cognitive, visual, and hearing accessibility genuinely understandable, through interaction, not just text."
-      />
-
-      <div className="block block--ruled">
-        <div className="container">
-          <Reveal>
-            <span className="label eyebrow">Project Scope</span>
-            <h2 className="heading title">From research to resource pages</h2>
-            <p className="body lead cs-intro">Every page had to translate real accessibility research into something a UIUC student could understand in seconds.</p>
-          </Reveal>
-
-          <div className="split">
-            <ImageStack
-              images={[
-                { src: '/images/a11y-1.png', alt: 'Color blindness carousel component variations' },
-                { src: '/images/a11y-2.png', alt: 'Scoreboard results page showing player vs computer rounds' },
-                { src: '/images/a11y-3.png', alt: 'Improving Accessibility for Deafness resource page' }
-              ]}
-            />
-
-            <TimelineList>
-              <TimelineStep number={1} title="Joining the Research Team" marginBottom={80}>
-                Joined Professor Adler&apos;s independent study as part of the Figma Design team, tasked with turning accessibility research into an interactive educational resource.
-              </TimelineStep>
-              <TimelineStep number={2} title="Content Development" marginBottom={80}>
-                Collaborated with Professor Adler and Dr. Klentenik to scope 6 resource pages: Color Blindness, Blindness, Low Vision, Dyslexia, Deafness, and Motor Impairments.
-              </TimelineStep>
-              <TimelineStep number={3} title="Dropdown & Graphic Design" marginBottom={80}>
-                Designed and prototyped 24 dropdowns, each paired with a unique example graphic illustrating a specific accessibility challenge.
-              </TimelineStep>
-              <TimelineStep number={4} title="Carousel Infographics" marginBottom={80}>
-                Created 6 carousel infographics, one per resource page, to make each accessibility topic scannable and visually digestible.
-              </TimelineStep>
-              <TimelineStep number={5} title="Win/Loss & Icon System" marginBottom={80}>
-                Completed the win/loss results page along with an alternating icon placement and selection system used throughout the games.
-              </TimelineStep>
-              <TimelineStep number={6} title="Testing & Iteration" last>
-                Tested designs with Professor Adler, Dr. Klentenik, and UIUC students, iterating on feedback and practicing empathy to simplify the user flow.
-              </TimelineStep>
-            </TimelineList>
-          </div>
-        </div>
-      </div>
-
-      <OutcomesSection
-        title="Research as problem-solving."
-        paragraph="This Fall internship taught me that great design research is iterative by nature, showing me ways I can help other students discover the same impact research can have on real-world problems."
-        stats={[
-          { value: '6', label: 'Interactive accessibility resource pages designed & prototyped' },
-          { value: '24', label: 'Dropdowns with unique example graphics' },
-          { value: '70+', label: 'Icon graphics designed across the games' }
-        ]}
-      />
-
-      <CaseStudyCTA />
-    </div>
-  );
+  return <CaseStudyTemplate content={content} />;
 }

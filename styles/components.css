@@ -14,16 +14,16 @@ a { color: var(--navy); }
 /* ---------- Button ---------- */
 .ds-btn {
   display: inline-flex; align-items: center; gap: var(--space-2);
-  font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
-  padding: 12px var(--space-3); border-radius: var(--radius-none); cursor: pointer; text-decoration: none;
-  transition: transform .08s steps(2), box-shadow .08s steps(2), background-color .12s;
+  font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+  padding: 13px var(--space-4); border-radius: var(--radius-sm); cursor: pointer; text-decoration: none;
+  transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, color .18s ease, border-color .18s ease;
 }
-.ds-btn--primary { background: var(--navy); color: var(--cream); border: var(--border-thin) solid var(--ink); box-shadow: var(--shadow-button); }
-.ds-btn--primary:hover { background: var(--navy-hover); }
-.ds-btn--secondary { background: var(--cream); color: var(--navy); border: var(--border-thin) solid var(--navy); box-shadow: var(--shadow-button); }
-.ds-btn--secondary:hover { background: var(--sand); }
-.ds-btn--primary:active, .ds-btn--secondary:active { transform: translate(3px, 3px); box-shadow: none; }
-.ds-btn--text { background: none; border: 0; padding: 4px 0; color: var(--navy); border-bottom: var(--border-thin) solid var(--navy); }
+.ds-btn--primary { background: var(--accent); color: var(--cream); border: var(--border-thin) solid var(--accent); box-shadow: var(--shadow-button); }
+.ds-btn--primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); transform: translateY(-1px); box-shadow: var(--shadow-card); }
+.ds-btn--secondary { background: transparent; color: var(--accent); border: var(--border-thin) solid var(--accent); }
+.ds-btn--secondary:hover { background: var(--accent); color: var(--cream); transform: translateY(-1px); }
+.ds-btn--primary:active, .ds-btn--secondary:active { transform: translateY(0); }
+.ds-btn--text { background: none; border: 0; padding: 4px 0; color: var(--accent); border-bottom: var(--border-thin) solid var(--accent); }
 .ds-btn--text:hover { color: var(--navy-hover); border-color: var(--navy-hover); }
 .ds-btn:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
 .ds-btn[disabled] { opacity: .5; cursor: not-allowed; box-shadow: none; }
@@ -42,14 +42,14 @@ a { color: var(--navy); }
 .ds-card {
   display: flex; flex-direction: column; gap: var(--space-2);
   background: var(--cream); color: var(--ink); text-decoration: none;
-  border: var(--border-thick) solid var(--ink); border-radius: var(--radius-none);
+  border: var(--border-thin) solid var(--line); border-radius: var(--radius-md);
   box-shadow: var(--shadow-card); padding: var(--space-4);
-  transition: transform .1s steps(2), box-shadow .1s steps(2);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
 }
-a.ds-card:hover { transform: translate(-2px, -2px); box-shadow: var(--shadow-card-hover); }
-a.ds-card:focus-visible { outline: 3px solid var(--navy); outline-offset: 4px; }
+a.ds-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-card-hover); border-color: var(--taupe); }
+a.ds-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 .ds-card__eyebrow { color: var(--ink-muted); }
-.ds-card__title { font-family: var(--font-display); font-weight: 400; font-size: 26px; line-height: 1.1; letter-spacing: .02em; margin: 0; color: var(--ink); }
+.ds-card__title { font-family: var(--font-display); font-weight: 500; font-size: 28px; line-height: 1.12; letter-spacing: -.01em; margin: 0; color: var(--ink); }
 .ds-card__body { font-size: 14px; line-height: 22px; color: var(--ink-muted); margin: 0; }
 .ds-card__list { margin: 0; padding-left: 18px; font-size: 14px; line-height: 22px; color: var(--ink); }
 .ds-card__tags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
@@ -58,7 +58,7 @@ a.ds-card:focus-visible { outline: 3px solid var(--navy); outline-offset: 4px; }
 /* ---------- Project thumbnail (placeholder until real images) ---------- */
 .ds-thumb {
   aspect-ratio: 16 / 9; background: var(--sand); overflow: hidden;
-  border: var(--border-thin) solid var(--ink); border-radius: var(--radius-md); margin-bottom: var(--space-2);
+  border: var(--border-thin) solid var(--line); border-radius: var(--radius-md); margin-bottom: var(--space-2);
 }
 .ds-thumb svg { display: block; width: 100%; height: 100%; }
 .ds-thumb__navy { fill: var(--navy); }
@@ -71,9 +71,9 @@ a.ds-card:focus-visible { outline: 3px solid var(--navy); outline-offset: 4px; }
 /* ---------- Nav ---------- */
 .ds-nav {
   display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
-  background: var(--cream); border: var(--border-thick) solid var(--ink); padding: var(--space-2) var(--space-3);
+  background: transparent; border: 0; border-bottom: var(--border-thin) solid var(--line); padding: var(--space-3) 0;
 }
-.ds-nav__brand { font-family: var(--font-display); font-size: 28px; line-height: 1; color: var(--navy); text-decoration: none; }
+.ds-nav__brand { font-family: var(--font-display); font-size: 30px; font-weight: 500; line-height: 1; color: var(--accent); text-decoration: none; letter-spacing: -.01em; }
 .ds-nav__links { display: flex; gap: var(--space-4); list-style: none; margin: 0; padding: 0; }
 .ds-nav__link { font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); text-decoration: none; padding: 4px 0; border-bottom: var(--border-thin) solid transparent; }
 .ds-nav__link:hover, .ds-nav__link[aria-current="page"] { color: var(--navy); border-bottom-color: var(--navy); }
@@ -87,7 +87,7 @@ a.ds-card:focus-visible { outline: 3px solid var(--navy); outline-offset: 4px; }
 /* ---------- Skills ticker ---------- */
 .ds-ticker {
   overflow: hidden; background: var(--cream);
-  border-top: var(--border-thick) solid var(--ink); border-bottom: var(--border-thick) solid var(--ink);
+  border-top: var(--border-thin) solid var(--line); border-bottom: var(--border-thin) solid var(--line);
   padding: 10px 0;
 }
 .ds-ticker__track { display: flex; width: max-content; animation: ds-ticker 40s linear infinite; }

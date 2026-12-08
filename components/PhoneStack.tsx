@@ -20,7 +20,8 @@ const INTERVAL = 3200;
  * Every few seconds everything shifts one place left: the right screen comes to
  * the front, the front moves to the left, and the next hidden one appears on the right. Clicking a screen brings it to the front. Pauses on hover/focus and
  * when scrolled off-screen; stays still under prefers-reduced-motion.
- * Screens should share an aspect ratio (the first image sets the shape).
+ * Screens should share an aspect ratio (the first image sets the shape). Wide
+ * (desktop) screens get a landscape layout and are letterboxed, never cropped.
  */
 export default function PhoneStack({ images, label }: { images: PhoneStackImage[]; label: string }) {
   const [front, setFront] = useState(0);
@@ -29,6 +30,7 @@ export default function PhoneStack({ images, label }: { images: PhoneStackImage[
   const [reducedMotion, setReducedMotion] = useState(false);
   const ref = useRef<HTMLElement>(null);
   const count = images.length;
+  const landscape = images[0].width > images[0].height;
 
   useEffect(() => {
     const mq = matchMedia('(prefers-reduced-motion: reduce)');
@@ -55,7 +57,7 @@ export default function PhoneStack({ images, label }: { images: PhoneStackImage[
   return (
     <figure
       ref={ref}
-      className="phone-stack"
+      className={`phone-stack${landscape ? ' phone-stack--landscape' : ''}`}
       aria-label={label}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
